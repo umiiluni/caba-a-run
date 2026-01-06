@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugio de Paz en la Naturaleza, San Marcos Sierra</title>
+    <!-- Este enlace es para los iconos (WhatsApp, montaña, etc.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #2d5016;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #c9e4b0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #c9e4b0;
+        }
+        
+        /* Hero Section - FONDO CON TU IMAGEN casa.jpg */
+        .hero {
+            background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.6)), url('casa.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero .container {
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #1da851;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+        
+        /* Description Section */
+        .description {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2d5016;
+            font-size: 2.2rem;
+        }
+        
+        .description-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .description-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .description-text h3 {
+            color: #2d5016;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .description-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background-color: #f1f8e9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: #2d5016;
+            margin-bottom: 15px;
+        }
+        
+        /* Photos Section */
+        .photos {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            background-color: white;
+        }
+        
+        .photo-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .photo-caption {
+            padding: 15px;
+        }
+        
+        /* Location Section */
+        .location {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .location-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .location-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .location-map {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .address-note {
+            background-color: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #2d5016;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2d5016;
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 30px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                padding: 80px 0;
+                min-height: 70vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 0;
+                min-height: 60vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mountain"></i>
+                    <span>Refugio de Paz</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#descripcion">Descripción</a></li>
+                        <li><a href="#fotos">Fotos</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - CON TU IMAGEN casa.jpg DE FONDO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Refugio de Paz en la Naturaleza, San Marcos Sierra</h1>
+            <p>Cabaña acogedora y silenciosa, ideal para descansar lejos del ruido. Disfruta de noches estrelladas y la vista al cerro en un entorno natural y tranquilo.</p>
+            <a href="https://wa.me/543549469411?text=Hola,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20la%20caba%C3%B1a%20en%20San%20Marcos%20Sierra" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Description Section -->
+    <section id="descripcion" class="description">
+        <div class="container">
+            <h2 class="section-title">La Cabaña</h2>
+            <div class="description-content">
+                <div class="description-text">
+                    <h3>Cabaña tranquila en el monte</h3>
+                    <p>Una cabaña acogedora y silenciosa, ideal para descansar lejos del ruido. A 5 km del centro del pueblo y a 4 km de la ruta principal.</p>
+                    <p>Desde aquí se disfruta de mucha paz, noches estrelladas y una vista al cerro. La casa tiene baño, habitación con cama doble y un living-comedor espacioso.</p>
+                    <p>Cuenta con un patio grande, cochera y asador para disfrutar de la naturaleza con total tranquilidad.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <h4>Habitación</h4>
+                            <p>Cama doble</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Espacios</h4>
+                            <p>Living-comedor amplio</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tree"></i>
+                            <h4>Exterior</h4>
+                            <p>Patio grande y asador</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-car"></i>
+                            <h4>Cochera</h4>
+                            <p>Estacionamiento seguro y galeria </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photos Section -->
+    <section id="fotos" class="photos">
+        <div class="container">
+            <h2 class="section-title">Galería de Fotos</h2>
+            <div class="gallery">
+                <div class="photo-item">
+                    <img src="frente.png" alt="Frente de la cabaña">
+                    <div class="photo-caption">
+                        <h4>Frente de la cabaña</h4>
+                        <p>Entrada principal y fachada</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="cochera.png" alt="Estacionamiento y galería">
+                    <div class="photo-caption">
+                        <h4>Cochera</h4>
+                        <p>Estacionamiento y galeria</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="cocina.jpg" alt="Comedor de la cabaña">
+                    <div class="photo-caption">
+                        <h4>Comedor</h4>
+                        <p>Espacio amplio y acogedor</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="baño.JPG" alt="Baño de la cabaña">
+                    <div class="photo-caption">
+                        <h4>Baño</h4>
+                        <p>Completo y funcional</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="cuarto.JPG" alt="Habitación principal">
+                    <div class="photo-caption">
+                        <h4>Habitación principal</h4>
+                        <p>Cama doble y espacio cómodo</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="patio.JPG" alt="Patio y asador">
+                    <div class="photo-caption">
+                        <h4>Patio y asador</h4>
+                        <p>Área para disfrutar al aire libre</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="cerro.JPG" alt="Vista al cerro">
+                    <div class="photo-caption">
+                        <h4>Vista al cerro</h4>
+                        <p>Panorámica desde la cabaña</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <!-- Location Section -->
+<section id="ubicacion" class="location">
+    <div class="container">
+        <h2 class="section-title">Ubicación</h2>
+        <div class="location-content">
+            <div class="location-text">
+                <h3>San Marcos Sierra</h3>
+                <p>La cabaña se encuentra en San Marcos Sierra, a solo 5 km del centro del pueblo y a 4 km de la ruta principal, en un entorno natural y de fácil acceso.</p>
+                
+                <div class="address-note">
+                    <p><strong>Nota sobre la dirección:</strong> La referencia es el Colegio Público Jose Hernandez del rincon, ya que las cabañas y casas en esta área no tienen numeración. La cabaña está justo frente al colegio.</p>
+                </div>
+                
+                <p><strong>Ventajas de la ubicación:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 20px;">
+                    <li>Suficientemente cerca para provisiones</li>
+                    <li>Suficientemente lejos para total tranquilidad</li>
+                    <li>Fácil acceso por camino en buen estado</li>
+                    <li>Entorno natural privado y seguro</li>
+                    <li>Clima ideal todo el año</li>
+                </ul>
+                <p>Una vez reservada la cabaña, te enviaremos las indicaciones detalladas para llegar sin problemas.</p>
+            </div>
+            <div class="location-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.611060085887!2d-64.36167792368067!3d-31.42793019737714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942d6642d66b1a0d%3A0x80e2b584d80d05c!2sSan%20Marcos%20Sierra!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+  
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <h3 style="margin-bottom: 20px;">Contacto y Reservas</h3>
+                <p><i class="fas fa-phone-alt"></i> Teléfono/WhatsApp: +54 3549 469411</p>
+                <p><i class="fas fa-map-marker-alt"></i> Ubicación: San Marcos Sierra - El Rincon (zona sin numeración)</p>
+                <p><i class="fas fa-info-circle"></i> A 5 km del centro del pueblo</p>
+                <p style="margin-top: 30px;">
+                    <a href="https://wa.me/543549469411?text=Hola,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20la%20caba%C3%B1a%20en%20San%20Marcos%20Sierra%20y%20disponibilidad" class="whatsapp-btn" target="_blank" style="padding: 15px 35px; font-size: 1.2rem;">
+                        <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                    </a>
+                </p>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Refugio de Paz - San Marcos Sierra. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces del menú
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Actualizar año en el copyright
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Cargar imágenes con manejo de errores
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    console.log('Error cargando imagen:', this.src);
+                    // Puedes agregar una imagen de respaldo si quieres
+                });
+            });
+        });
+    </script>
+</body>
+</html>
